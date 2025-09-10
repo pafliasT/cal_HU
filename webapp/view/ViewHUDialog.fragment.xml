@@ -1,0 +1,15 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+<SelectDialog
+		noDataText="No HU found"
+		title="Select HU"
+		items="{
+				 path: 'info>/'
+			   }"
+		confirm="handleClose">
+			<StandardListItem
+				title="{info>VLENR}"
+				info="{info>VLPLA}"/>
+	</SelectDialog>
+</core:FragmentDefinition>

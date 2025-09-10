@@ -1,0 +1,118 @@
+<mvc:View
+    controllerName="zfppsnrhu.controller.Detail"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    xmlns:semantic="sap.f.semantic"
+    xmlns:mvc="sap.ui.core.mvc">
+
+    <semantic:SemanticPage
+        id="detailPage"
+        busy="{detailView>/busy}"
+        busyIndicatorDelay="{detailView>/delay}">
+        <semantic:titleHeading>
+            <Title
+                text="{Huident}"
+                level="H2"/>
+    </semantic:titleHeading>
+    <semantic:headerContent>
+            <HBox>
+				<Label class="sapUiTinyMarginEnd" text="{i18n>Lgpla}:" visible="{= !!${Lgpla} }"/>
+				<Text text="{Lgpla}" visible="{= !!${Lgpla} }"/>
+			</HBox>
+            <HBox>
+				<Label class="sapUiTinyMarginEnd" text="{i18n>Lot}:" visible="{= !!${Identification/Lot} }"/>
+				<Text text="{Identification/Lot}" visible="{= !!${Identification/Lot} }"/>
+			</HBox>
+            <HBox>
+				<Label class="sapUiTinyMarginEnd" text="{i18n>Machinenumber}:" visible="{= !!${Identification/Machinenumber} }"/>
+				<Text text="{Identification/Machinenumber}" visible="{= !!${Identification/Machinenumber} }"/>
+			</HBox>
+            <HBox>
+				<Label class="sapUiTinyMarginEnd" text="{i18n>Reels}:" visible="{= !!${Identification/Reels} }"/>
+				<Text text="{Identification/Reels}" visible="{= !!${Identification/Reels} }"/>
+			</HBox>
+            <HBox>
+				<Label class="sapUiTinyMarginEnd" text="{i18n>ProductionDate}:" visible="{= !!${Identification/ProductionDate} }"/>
+				<Text text="{Identification/ProductionDate}" visible="{= !!${Identification/ProductionDate} }"/>
+			</HBox>
+        <l:HorizontalLayout class="sapUiContentPadding" >
+            <Button type="Accept" press="onPress" text="{i18n>Transf}" />
+            <Button type="Reject" press="onPress_m" text="{i18n>PostCh}" />
+            <Button press="onPress_s" text="{i18n>Split}" />
+            <!-- <Button press="onAdd" text="{i18n>Add}" icon="sap-icon://add"/> -->
+        </l:HorizontalLayout>
+</semantic:headerContent>   
+        <semantic:content>
+            <Table
+                id="lineItemsList"
+                width="auto"
+                items="{Items}"
+                mode="SingleSelect"
+                updateFinished=".onListUpdateFinished"
+                noDataText="{i18n>detailLineItemTableNoDataText}"
+                busyIndicatorDelay="{detailView>/lineItemTableDelay}">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title
+                            id="lineItemsTitle"
+                            text="{detailView>/lineItemListTitle}"
+                            titleStyle="H3"
+                            level="H3"/>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column>
+                        <Text text="{i18n>detailLineItemTableIDColumn}"/>
+                    </Column>
+                    <Column
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                        hAlign="End">
+                        <Text text="{i18n>detailLineItemTableUnitNumberColumn}"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <ObjectIdentifier
+                                title="{Maktx}"
+                                text="{Matnr} {Batch} {DyeLot}"/>
+                            <ObjectNumber
+                                number="{
+                                    path: 'Quan',
+                                    formatter: '.formatter.currencyValue'
+                                }"
+                                unit="{Meins}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </semantic:content>
+        <!--Semantic ShareMenu Buttons-->
+        <semantic:sendEmailAction>
+            <semantic:SendEmailAction
+                id="shareEmail"
+                press=".onSendEmailPress"/>
+        </semantic:sendEmailAction>
+
+        <semantic:closeAction>
+            <semantic:CloseAction
+                    id="closeColumn"
+                    press=".onCloseDetailPress"/>
+        </semantic:closeAction>
+        <semantic:fullScreenAction>
+            <semantic:FullScreenAction
+                    id="enterFullScreen"
+                    visible="{= !${device>/system/phone} &amp;&amp; !${appView>/actionButtonsInfo/midColumn/fullScreen}}"
+                    press=".toggleFullScreen"/>
+        </semantic:fullScreenAction>
+        <semantic:exitFullScreenAction>
+            <semantic:ExitFullScreenAction
+                    id="exitFullScreen"
+                    visible="{= !${device>/system/phone} &amp;&amp; ${appView>/actionButtonsInfo/midColumn/fullScreen}}"
+                    press=".toggleFullScreen"/>
+        </semantic:exitFullScreenAction>
+    </semantic:SemanticPage>
+
+</mvc:View>

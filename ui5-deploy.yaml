@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: zfppsnrhu
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          url: http://sde-sdr1a01.csg1.sys.calzedonia.com:8000
+          client: '100'
+        app:
+          name: ZFPP_SNR_HU
+          package: ZFPP_SNR_APP
+          transport: DR1K9A1E1W
+        exclude:
+          - /test/
