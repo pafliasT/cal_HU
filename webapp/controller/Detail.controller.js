@@ -25,7 +25,7 @@ sap.ui.define([
      // shortcut for sap.m.DialogType
      var DialogType = mobileLibrary.DialogType;
 
-    return BaseController.extend("zfppsnrhu.controller.Detail", {
+    return BaseController.extend("zfpp_snr_hu.controller.Detail", {
 
         formatter: formatter,
 

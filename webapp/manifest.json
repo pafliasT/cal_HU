@@ -1,7 +1,7 @@
 {
   "_version": "1.28.0",
   "sap.app": {
-    "id": "zfppsnrhu",
+    "id": "zfpp_snr_hu",
     "type": "application",
     "i18n": "i18n/i18n.properties",
     "applicationVersion": {
@@ -73,7 +73,7 @@
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
-          "bundleName": "zfppsnrhu.i18n.i18n"
+          "bundleName": "zfpp_snr_hu.i18n.i18n"
         }
       },
       "": {
@@ -93,7 +93,7 @@
       "config": {
         "routerClass": "sap.f.routing.Router",
         "viewType": "XML",
-        "viewPath": "zfppsnrhu.view",
+        "viewPath": "zfpp_snr_hu.view",
         "controlId": "layout",
         "controlAggregation": "beginColumnPages",
         "bypassed": {
@@ -142,7 +142,7 @@
       }
     },
     "rootView": {
-      "viewName": "zfppsnrhu.view.App",
+      "viewName": "zfpp_snr_hu.view.App",
       "type": "XML",
       "async": true,
       "id": "app"

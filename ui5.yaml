@@ -2,7 +2,7 @@
 
 specVersion: "3.1"
 metadata:
-  name: zfppsnrhu
+  name: zfpp_snr_hu
 type: application
 server:
   customMiddleware:
@@ -32,5 +32,5 @@ server:
           theme: sap_fiori_3
           path: test/flpSandbox.html
           intent:
-            object: zfppsnrhu
+            object: zfpp_snr_hu
             action: display

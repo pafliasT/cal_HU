@@ -3,7 +3,7 @@ sap.ui.define([
 ], function (BaseController) {
     "use strict";
 
-    return BaseController.extend("zfppsnrhu.controller.NotFound", {
+    return BaseController.extend("zfpp_snr_hu.controller.NotFound", {
 
         onInit: function () {
             this.getRouter().getTarget("notFound").attachDisplay(this._onNotFoundDisplayed, this);

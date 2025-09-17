@@ -1,5 +1,5 @@
 <mvc:View
-    controllerName="zfppsnrhu.controller.App"
+    controllerName="zfpp_snr_hu.controller.App"
     displayBlock="true"
     height="100%"
     xmlns="sap.m"

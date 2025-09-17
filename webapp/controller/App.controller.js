@@ -4,7 +4,7 @@ sap.ui.define([
 ], function (BaseController, JSONModel) {
   "use strict";
 
-  return BaseController.extend("zfppsnrhu.controller.App", {
+  return BaseController.extend("zfpp_snr_hu.controller.App", {
 
     onInit: function () {
       var oViewModel,

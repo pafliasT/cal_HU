@@ -3,5 +3,5 @@ sap.ui.define([
 ], function (BaseController) {
     "use strict";
 
-    return BaseController.extend("zfppsnrhu.controller.DetailObjectNotFound", {});
+    return BaseController.extend("zfpp_snr_hu.controller.DetailObjectNotFound", {});
 });

@@ -553,9 +553,9 @@ sap.ui.define([
         onAdd: function () {
             // Helper: enable Save only when both inputs have values
             const toggleSaveButton = () => {
-                const destBin = sap.ui.getCore().byId("DestBIN")?.getValue()?.trim() || "";
+                // const destBin = sap.ui.getCore().byId("DestBIN")?.getValue()?.trim() || "";
                 const destHu = sap.ui.getCore().byId("DestHU")?.getValue()?.trim() || "";
-                this.oHuDialog?.getBeginButton()?.setEnabled(destBin.length > 0 && destHu.length > 0);
+                this.oHuDialog?.getBeginButton()?.setEnabled(destHu.length > 0);
             };
 
             if (!this.oHuDialog) {
@@ -567,8 +567,8 @@ sap.ui.define([
                         new sap.m.Input({
                             id: "DestBIN",
                             maxLength: 20,
-                            placeholder: "Insert destination BIN",
-                            liveChange: toggleSaveButton
+                            placeholder: "Insert destination BIN"
+                            // liveChange: toggleSaveButton
                         }),
                         new sap.m.Label({ text: "Destination HU", labelFor: "DestHU" }),
                         new sap.m.Input({
@@ -584,8 +584,8 @@ sap.ui.define([
                         enabled: false,
                         press: function () {
                             const oCore = sap.ui.getCore();
-                            const destBin = oCore.byId("DestBIN").getValue().trim();
-                            const destHu = oCore.byId("DestHU").getValue().trim();
+                            const destBin = oCore.byId("DestBIN").getValue().trim() ?? '';
+                            const destHu = oCore.byId("DestHU").getValue().trim() ?? '';
 
                             const oListBinding = this._oList?.getBinding("items");
                             const oModel = oListBinding ? oListBinding.getModel() : this.getView().getModel();
@@ -607,42 +607,60 @@ sap.ui.define([
                             }
 
 
-                            const PROP_DEST_BIN = "ZBIN_TARGET";
-                            const PROP_DEST_HU = "ZHU_TARGET";
-                            const PROP_HU_CSV = "A_HU_IDS";
+                            // const PROP_DEST_BIN = "ZBIN_TARGET";
+                            // const PROP_DEST_HU = "ZHU_TARGET";
+                            // const PROP_HU_CSV = "A_HU_IDS";
 
-                            const esc = s => String(s).replace(/'/g, "''");
-                            const huCsv = aHuIds.map(esc).join(",");
+                            // const esc = s => String(s).replace(/'/g, "''");
+                            // const huCsv = aHuIds.map(esc).join(",");
 
-                            const sFilter =
-                                `${PROP_DEST_BIN} eq '${esc(destBin)}' and ` +
-                                `${PROP_DEST_HU} eq '${esc(destHu)}' and ` +
-                                `${PROP_HU_CSV} eq '${esc(huCsv)}'`;
+                            // const sFilter =
+                            //     `${PROP_DEST_BIN} eq '${esc(destBin)}' and ` +
+                            //     `${PROP_DEST_HU} eq '${esc(destHu)}' and ` +
+                            //     `${PROP_HU_CSV} eq '${esc(huCsv)}'`;
 
                             this.getView().setBusy(true);
-                            oModel.read("/MergeHuSet", {
-                                urlParameters: { "$filter": sFilter },
-                                success: (oData) => {
-                                    const rows = Array.isArray(oData?.results) ? oData.results : (oData ? [oData] : []);
+                            const csv = (aHuIds || [])
+                                .map(x => String(x).trim())
+                                .filter(Boolean)
+                                .join(",");
 
+                            if (!csv) {
+                                sap.m.MessageBox.error("No HU IDs provided.");
+                                this.getView().setBusy(false);
+                                return;
+                            }
+
+                            // 2) Build the single-entity path (MERGE requires a key predicate)
+                            // 👉 Replace KeyName/KeyValue with your entity's actual key(s)
+                            const sPath = oModel.createKey("/MergeHuSet", {
+                                ZBIN_TARGET: destBin
+                            });
+
+                            // 3) Build payload (CSV string for A_HU_IDS)
+                            const payload = {
+                                ZBIN_TARGET: destBin,
+                                ZHU_TARGET: destHu,
+                                A_HU_IDS: csv
+                            };
+
+                            // 4) Fire MERGE (partial update)
+                            oModel.update(sPath, payload, {
+                                merge: true, // forces MERGE instead of PUT
+                                success: (oData) => {
+                                    // If backend returns Z_MESSAGE rows, handle them (optional)
+                                    const rows = Array.isArray(oData?.results) ? oData.results : (oData ? [oData] : []);
                                     const messages = rows
                                         .map(r => (r?.Z_MESSAGE || "").toString().trim())
                                         .filter(Boolean);
 
                                     if (messages.length) {
                                         sap.m.MessageBox.error([...new Set(messages)].join("\n"));
-                                        return;
+                                    } else {
+                                        sap.m.MessageToast.show(`Requested move for ${aHuIds.length} HU(s) → ${destBin} ${destHu}`);
+                                        try { this.getView().getModel()?.refresh(true); } catch (_) { }
                                     }
-
-                                    // No Z_MESSAGE → treat as success
-                                    sap.m.MessageToast.show(`Requested move for ${aHuIds.length} HU(s) → ${destBin} ${destHu}`);
-                                    try { oListBinding?.refresh(true); } catch (_) { /* no-op */  }
                                     this.getView().setBusy(false);
-                                    if (this.oHuDialog) {
-                                        this.oHuDialog.close();
-                                        this.oHuDialog.destroy();
-                                        this.oHuDialog = null;
-                                    }
                                 },
                                 error: (error) => {
                                     let msg = "Request failed.";
@@ -653,7 +671,7 @@ sap.ui.define([
                                             const xml = jQuery.parseXML(error.response.body);
                                             msg = xml?.querySelector?.("message")?.textContent || msg;
                                         }
-                                    } catch (_) { /* keep default msg */ }
+                                    } catch (_) { }
                                     sap.m.MessageBox.error(msg);
                                     this.getView().setBusy(false);
                                 }
@@ -671,11 +689,7 @@ sap.ui.define([
                     })
                 });
             }
-
             this.oHuDialog.open();
         }
-
-
     });
-
 });

@@ -1,5 +1,5 @@
 <mvc:View
-    controllerName="zfppsnrhu.controller.List"
+    controllerName="zfpp_snr_hu.controller.List"
     xmlns="sap.m"
     xmlns:l="sap.ui.layout"
     xmlns:semantic="sap.f.semantic"

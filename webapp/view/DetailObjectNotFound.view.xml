@@ -1,5 +1,5 @@
 <mvc:View
-    controllerName="zfppsnrhu.controller.DetailObjectNotFound"
+    controllerName="zfpp_snr_hu.controller.DetailObjectNotFound"
     xmlns="sap.m"
     xmlns:mvc="sap.ui.core.mvc">
 
